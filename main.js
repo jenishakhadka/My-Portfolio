@@ -130,13 +130,21 @@
     });
   });
 })();
-
 (function () {
   document.querySelectorAll('[data-dialog]').forEach(function (b) {
     var d = document.getElementById(b.dataset.dialog);
-    b.addEventListener('click', function () { if (d.showModal) d.showModal(); });
-    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+
+    if (!d) return;
+
+    b.addEventListener('click', function () {
+      if (typeof d.showModal === 'function') {
+        d.showModal();
+      }
+    });
+
+    d.addEventListener('click', function (e) {
+      if (e.target === d) d.close();
+    });
   });
 })();
-
  

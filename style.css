@@ -891,7 +891,9 @@ iconify-icon{
 }
 
 .hero-intro {
-  text-align: justify;
+  width: 100%;
+  max-width: 440px;
+  text-align: left;
 }
 
 .title-box{
